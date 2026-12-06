@@ -3,6 +3,7 @@
 React bindings for [Laravel Lingua](https://github.com/tooinfinity/lingua) - seamless translations with Inertia.js.
 
 [![npm version](https://img.shields.io/npm/v/@tooinfinity/lingua-react)](https://www.npmjs.com/package/@tooinfinity/lingua-react)
+[![npm downloads](https://img.shields.io/npm/dt/@tooinfinity/lingua-react)](https://www.npmjs.com/package/@tooinfinity/lingua-react)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/npm/l/@tooinfinity/lingua-react)](LICENSE.md)
 
@@ -216,7 +217,7 @@ __('Hello :name / :Name / :NAME', { name: 'jane' }); // "Hello jane / Jane / JAN
 - Write placeholders as `:key` in the translation string. Laravel-compatible case variants are also supported:
   - `:Key` uppercases the first character of the key and replacement value.
   - `:KEY` uppercases both entirely.
-- Keys are matched **literally**, so placeholder keys containing regex metacharacters (`.`, `*`, `+`, `?`, `[`, `]`, `(`, `)`, `{`, `}`, `|`, `^`, `$`, `\`) are treated as plain text, not regex patterns:
+- Keys are matched **literally**, so placeholder keys containing regex metacharacters (`.`, `*`, `+`, `?`, `[`, `]`, `(`, `)`, `{`, `}`, `|`, `^`, `$`, `\\`) are treated as plain text, not regex patterns:
 
 ```tsx
 __('v: :ver.sion', { 'ver.sion': '1.3.0' }); // "v: 1.3.0"
@@ -225,7 +226,7 @@ __('x: :a*b', { 'a*b': 'z' });               // "x: z"
 
 ### Literal-safe replacement semantics
 
-Replacement values are inserted **literally**. `$`-based replacement tokens (`$&`, `$'`, `$``, `$1`, `$$`, `$_`) and backslashes are **not** interpreted:
+Replacement values are inserted **literally**. `$`-based replacement tokens (`$&`, `$'`, `$`, `$1`, `$$`, `$_`) and backslashes are **not** interpreted:
 
 ```tsx
 __('v: :val', { val: '$&' });   // "v: $&"      (not the matched text)
@@ -332,7 +333,7 @@ const lingua: LinguaProps = {
 
 Access nested values at runtime via `useTranslations().__('messages.greeting')` or by narrowing `LinguaProps['translations']`:
 
-```tsx
+```ts
 const node = lingua.translations.messages;
 let leaf: string | undefined;
 if (typeof node === 'object' && node !== null) {
