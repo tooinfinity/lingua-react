@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added real `react-dom/server` rendering coverage in a Node environment and
   `hydrateRoot` coverage to verify `useTranslations()` renders and hydrates
   without recoverable errors.
+- Added CI typecheck, test, build, and packed-package validation coverage for
+  React 19 with Inertia React 2 on Node 20, 22, and 24 (#67).
 
 ### Breaking Changes
 

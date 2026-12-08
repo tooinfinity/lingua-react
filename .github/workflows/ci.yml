@@ -50,6 +50,16 @@ jobs:
           - node-version: 24
             inertia-version: '2'
             react-version: '18'
+          # Inertia 2 also supports React 19
+          - node-version: 20
+            inertia-version: '2'
+            react-version: '19'
+          - node-version: 22
+            inertia-version: '2'
+            react-version: '19'
+          - node-version: 24
+            inertia-version: '2'
+            react-version: '19'
           # Inertia 3 requires React 19
           - node-version: 20
             inertia-version: '3'
@@ -87,7 +97,7 @@ jobs:
         run: npm run build
 
   package-validation:
-    name: Published-package validation (Node ${{ matrix.node-version }} / Inertia ${{ matrix.inertia-version }})
+    name: Published-package validation (Node ${{ matrix.node-version }} / Inertia ${{ matrix.inertia-version }} / React ${{ matrix.react-version }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -102,6 +112,15 @@ jobs:
           - node-version: 24
             inertia-version: '2'
             react-version: '18'
+          - node-version: 20
+            inertia-version: '2'
+            react-version: '19'
+          - node-version: 22
+            inertia-version: '2'
+            react-version: '19'
+          - node-version: 24
+            inertia-version: '2'
+            react-version: '19'
           - node-version: 20
             inertia-version: '3'
             react-version: '19'
